@@ -1,0 +1,9 @@
+streamlit
+networkx
+plotly
+pandas
+scikit-learn
+groq
+google-generativeai
+tavily-python
+load_dotenv
