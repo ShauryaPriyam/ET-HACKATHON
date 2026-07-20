@@ -126,8 +126,6 @@ st.markdown(
 )
 
 render_section_title("Step-by-step workflow", "Move through the workflow to keep the page readable and focused.")
-progress_value = (workflow_step + 1) / len(workflow_steps)
-st.progress(progress_value)
 
 step_cols = st.columns(len(workflow_steps))
 for idx, (title, description) in enumerate(workflow_steps):
@@ -135,9 +133,10 @@ for idx, (title, description) in enumerate(workflow_steps):
         is_active = idx == workflow_step
         is_complete = idx < workflow_step or (st.session_state.result is not None and idx <= 2)
         tone = "Done" if is_complete else "Current" if is_active else "Pending"
+        tone_class = {"Done": "tone-done", "Current": "tone-current", "Pending": "tone-pending"}[tone]
         st.markdown(
             f"""
-            <div class="summary-card" style="min-height: 110px;">
+            <div class="summary-card {tone_class}" style="min-height: 110px;">
                 <div class="summary-label">{tone}</div>
                 <div class="summary-value">{title}</div>
                 <div class="summary-note">{description}</div>
@@ -146,7 +145,7 @@ for idx, (title, description) in enumerate(workflow_steps):
             unsafe_allow_html=True,
         )
 
-nav_prev, nav_next, nav_hint = st.columns([1, 1, 4])
+nav_prev, nav_next = st.columns([1, 1])
 with nav_prev:
     if st.button("Previous step", disabled=workflow_step == 0, use_container_width=True):
         st.session_state.simulation_step = max(0, workflow_step - 1)
@@ -155,11 +154,6 @@ with nav_next:
     if st.button("Next step", disabled=workflow_step >= len(workflow_steps) - 1, use_container_width=True):
         st.session_state.simulation_step = min(len(workflow_steps) - 1, workflow_step + 1)
         st.rerun()
-with nav_hint:
-    st.markdown(
-        f'<div class="summary-card"><div class="summary-label">Step guidance</div><div class="summary-value">{workflow_steps[workflow_step][0]}</div><div class="summary-note">{workflow_steps[workflow_step][1]}</div></div>',
-        unsafe_allow_html=True,
-    )
 
 
 # ---------- Base map ----------
@@ -182,9 +176,14 @@ with col_map:
     render_flow_map(div_id="flowmap_main")
 with col_status:
     render_section_title("Corridor status", "Quick operational view of the major sea lanes.")
+    lines = []
     for name, c in CORRIDORS.items():
         flag = "Disrupted" if st.session_state.result and st.session_state.result["corridor"] == name else "Normal"
-        st.write(f"**{name}** — {c['base_capacity_pct']}% of volume — {flag}")
+        lines.append(f'<div><strong>{name}</strong> — {c["base_capacity_pct"]}% of volume — {flag}</div>')
+    st.markdown(
+        f'<div class="corridor-card">{"".join(lines)}</div>',
+        unsafe_allow_html=True,
+    )
 
 st.divider()
 

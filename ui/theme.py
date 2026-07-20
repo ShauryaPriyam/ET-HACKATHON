@@ -43,6 +43,14 @@ CLASSIC_UI_CSS = f"""
         --amber-dim: {AMBER_DIM};
         --teal: {TEAL};
         --red: {RED};
+        --radius-sm: 3px;
+        --radius-md: 4px;
+        --radius-lg: 8px;
+        --space-xs: 0.5rem;
+        --space-sm: 0.75rem;
+        --space-md: 0.85rem;
+        --space-lg: 1rem;
+        --space-xl: 1.5rem;
     }}
 
     .stApp {{
@@ -79,6 +87,9 @@ CLASSIC_UI_CSS = f"""
         background: var(--panel);
         border-right: 1px solid var(--line);
     }}
+    [data-testid="stSidebar"] > div:first-child {{
+        padding: 1.25rem 1rem;
+    }}
     [data-testid="stSidebar"] .stMarkdown h3 {{
         font-family: 'IBM Plex Mono', monospace;
         font-size: 0.72rem;
@@ -87,7 +98,7 @@ CLASSIC_UI_CSS = f"""
         color: var(--amber) !important;
         border-bottom: 1px solid var(--line);
         padding-bottom: 0.5rem;
-        margin-top: 0.4rem;
+        margin-top: 0.6rem;
     }}
 
     /* ---------------- Hero ---------------- */
@@ -97,7 +108,7 @@ CLASSIC_UI_CSS = f"""
         border: 1px solid var(--line);
         border-radius: 4px;
         padding: 1.4rem 1.6rem;
-        margin-bottom: 0.9rem;
+        margin-bottom: 1.5rem;
         overflow: hidden;
     }}
     .hero::before {{
@@ -147,7 +158,7 @@ CLASSIC_UI_CSS = f"""
     }}
     .hero-title {{
         font-family: 'Space Grotesk', sans-serif;
-        font-size: 2.05rem;
+        font-size: 2.4rem;
         line-height: 1.08;
         font-weight: 700;
         color: var(--text) !important;
@@ -169,7 +180,7 @@ CLASSIC_UI_CSS = f"""
         display: grid;
         grid-template-columns: 1.1fr 1fr 1.35fr;
         gap: 0.75rem;
-        margin: 0.9rem 0 1rem 0;
+        margin: 0.9rem 0 1.75rem 0;
     }}
     .top-status-item, .summary-card {{
         background: var(--panel);
@@ -190,6 +201,9 @@ CLASSIC_UI_CSS = f"""
         color: var(--faint) !important;
         margin-bottom: 0.4rem;
     }}
+    .top-status-label {{
+        color: rgba(91, 101, 121, 0.75) !important;
+    }}
     .top-status-value, .summary-value {{
         font-family: 'Space Grotesk', sans-serif;
         font-size: 1rem;
@@ -201,6 +215,24 @@ CLASSIC_UI_CSS = f"""
         font-size: 0.83rem;
         color: var(--muted) !important;
         line-height: 1.4;
+    }}
+    .summary-card.tone-done {{
+        border-left-color: var(--teal);
+    }}
+    .summary-card.tone-done .summary-label {{
+        color: var(--teal) !important;
+    }}
+    .summary-card.tone-current {{
+        border-left-color: var(--amber);
+    }}
+    .summary-card.tone-current .summary-label {{
+        color: var(--amber) !important;
+    }}
+    .summary-card.tone-pending {{
+        border-left-color: var(--faint);
+    }}
+    .summary-card.tone-pending .summary-label {{
+        color: var(--faint) !important;
     }}
     .summary-strip {{
         display: grid;
@@ -234,6 +266,28 @@ CLASSIC_UI_CSS = f"""
         margin-bottom: 0.75rem;
         font-size: 0.88rem;
         margin-left: 0.85rem;
+    }}
+
+    /* ---------------- Map / corridor cards ---------------- */
+    .map-card {{
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: var(--radius-md, 4px);
+        padding: 0.75rem;
+    }}
+    .corridor-card {{
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: var(--radius-md, 4px);
+        padding: 0.85rem 1rem;
+    }}
+    .corridor-card p, .corridor-card div {{
+        margin-bottom: 0.5rem;
+    }}
+    iframe[data-testid="stIFrame"] {{
+        border: 1px solid var(--line);
+        border-radius: var(--radius-md, 4px);
+        background: var(--panel);
     }}
 
     /* ---------------- Generic surfaces ---------------- */
@@ -338,9 +392,6 @@ CLASSIC_UI_CSS = f"""
         color: var(--text) !important;
         border-radius: 3px !important;
     }}
-
-    .stProgress > div > div {{ background: var(--amber) !important; }}
-    .stProgress > div {{ background: var(--line) !important; }}
 
     hr {{ border-color: var(--line); }}
     footer, #MainMenu {{ visibility: hidden; }}
